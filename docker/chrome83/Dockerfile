@@ -13,7 +13,7 @@
 FROM debian:buster-slim
 
 ARG NODE_VERSION=22.23.5
-ARG PNPM_VERSION=10.34.5
+ARG PNPM_VERSION=12.23.0
 
 RUN set -eux; \
     # 20200712T145349Z(83.0.4103.116-3)를 쓴다 — 같은 버전의 더 이른 리비전

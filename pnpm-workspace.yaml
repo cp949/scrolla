@@ -7,3 +7,11 @@ allowBuilds:
 # jsdom > css-tree가 끌어오는 source-map-js의 DoS 취약점(<1.2.2) 대응. jsdom 상위 버전 전환 전까지 유지한다.
 overrides:
   source-map-js: 1.2.2
+# pnpm 12 기본 minimumReleaseAge(24시간)에 걸린 버전만 예외로 둔다. 버전을 지정해 이후 버전에는 정책이 다시 적용된다.
+# 2026-11-27T11:00Z 이후에는 모두 cutoff를 지나므로 이 목록을 지운다.
+minimumReleaseAgeExclude:
+  - "@types/react@19.3.3"
+  - "@vitest/mocker@5.1.2"
+  - "@vitest/spy@5.1.2"
+  - "vite@8.4.0"
+  - "vitest@5.1.2"
