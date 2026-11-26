@@ -2,3 +2,6 @@ packages: []
 # source-map-js DoS 취약점(<1.2.2) 대응
 overrides:
   source-map-js: 1.2.2
+# pnpm 12 기본 minimumReleaseAge(24시간)에 걸린 버전만 예외로 둔다. 2026-11-27T11:00Z 이후 지운다.
+minimumReleaseAgeExclude:
+  - "vite@8.4.0"
