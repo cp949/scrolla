@@ -2042,7 +2042,6 @@ describe("createScrollbarController", () => {
           this: Window,
           _callback: FrameRequestCallback,
         ) {
-          void _callback;
           requestUsedWindow = this === window;
           return 1;
         },
@@ -2050,7 +2049,6 @@ describe("createScrollbarController", () => {
       cancelAnimationFrame: {
         configurable: true,
         value: function cancelAnimationFrame(this: Window, _handle: number) {
-          void _handle;
           cancelUsedWindow = this === window;
         },
       },

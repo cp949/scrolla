@@ -792,8 +792,6 @@ function createVerifierHarness(options: VerifierHarnessOptions = {}) {
     window: FakeWindow;
 
     constructor(_html: string, _options: Record<string, unknown>) {
-      void _html;
-      void _options;
       domConstructs += 1;
       this.window = window;
     }

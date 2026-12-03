@@ -1169,13 +1169,7 @@ describe("thumb pointer interaction", () => {
   test.each([
     {
       name: "option axis disable",
-      invalidate: (
-        controller: ScrollbarController,
-        elements: ScrollbarControllerElements,
-        metrics: ControllerTestMetrics,
-      ) => {
-        void elements;
-        void metrics;
+      invalidate: (controller: ScrollbarController) => {
         controller.updateOptions({ axis: "horizontal" });
       },
     },
@@ -1183,10 +1177,9 @@ describe("thumb pointer interaction", () => {
       name: "no-overflow geometry",
       invalidate: (
         controller: ScrollbarController,
-        elements: ScrollbarControllerElements,
+        _elements: ScrollbarControllerElements,
         metrics: ControllerTestMetrics,
       ) => {
-        void elements;
         metrics.scrollHeight = 200;
         controller.refresh();
       },
@@ -1196,9 +1189,7 @@ describe("thumb pointer interaction", () => {
       invalidate: (
         controller: ScrollbarController,
         elements: ScrollbarControllerElements,
-        metrics: ControllerTestMetrics,
       ) => {
-        void metrics;
         elements.holder.remove();
         controller.refresh();
       },

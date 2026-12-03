@@ -16,64 +16,54 @@ import type {
   ScrollaVisualSlotProps,
 } from "../../../src/index.js";
 
-const blockedRole: ScrollaThumbSlotProps = {
+export const blockedRole: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 role을 타입 레벨로 차단한다(library-owned)
   role: "presentation",
 };
-void blockedRole;
 
-const blockedTabIndex: ScrollaThumbSlotProps = {
+export const blockedTabIndex: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 tabIndex를 타입 레벨로 차단한다(library-owned)
   tabIndex: 0,
 };
-void blockedTabIndex;
 
-const blockedAriaControls: ScrollaThumbSlotProps = {
+export const blockedAriaControls: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 aria-controls를 타입 레벨로 차단한다(library-owned)
   "aria-controls": "external-id",
 };
-void blockedAriaControls;
 
-const blockedAriaValueNow: ScrollaThumbSlotProps = {
+export const blockedAriaValueNow: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 aria-valuenow를 타입 레벨로 차단한다(library-owned)
   "aria-valuenow": 1,
 };
-void blockedAriaValueNow;
 
-const blockedAriaValueMin: ScrollaThumbSlotProps = {
+export const blockedAriaValueMin: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 aria-valuemin을 타입 레벨로 차단한다(library-owned)
   "aria-valuemin": 0,
 };
-void blockedAriaValueMin;
 
-const blockedAriaValueMax: ScrollaThumbSlotProps = {
+export const blockedAriaValueMax: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 aria-valuemax를 타입 레벨로 차단한다(library-owned)
   "aria-valuemax": 100,
 };
-void blockedAriaValueMax;
 
-const blockedAriaOrientation: ScrollaThumbSlotProps = {
+export const blockedAriaOrientation: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 aria-orientation을 타입 레벨로 차단한다(library-owned)
   "aria-orientation": "vertical",
 };
-void blockedAriaOrientation;
 
-const blockedAriaHidden: ScrollaThumbSlotProps = {
+export const blockedAriaHidden: ScrollaThumbSlotProps = {
   // @ts-expect-error thumb slot은 aria-hidden을 타입 레벨로 차단한다(library-owned)
   "aria-hidden": true,
 };
-void blockedAriaHidden;
 
-const allowedThumbLabelProps: ScrollaThumbSlotProps = {
+export const allowedThumbLabelProps: ScrollaThumbSlotProps = {
   "aria-label": "세로 스크롤",
   "aria-labelledby": "external-label-id",
   "aria-describedby": "external-desc-id",
 };
-void allowedThumbLabelProps;
 
-const allowedTrackAriaProps: ScrollaVisualSlotProps = {
+export const allowedTrackAriaProps: ScrollaVisualSlotProps = {
   role: "presentation",
   tabIndex: -1,
   "aria-hidden": true,
 };
-void allowedTrackAriaProps;
