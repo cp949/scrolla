@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useCallback,
   useId,
   useImperativeHandle,
   useLayoutEffect,
@@ -14,7 +13,7 @@ import type {
   ScrollbarControllerCreateOptions,
   ScrollbarControllerRuntime,
 } from "./core/index.js";
-import { composeEventHandlers, composeRefs } from "./slot-composition.js";
+import { composeRefs, shouldHandleSlotEvent } from "./slot-composition.js";
 import type { ScrollaSlotProps } from "./slot-types.js";
 import type {
   ScrollaAxis,
@@ -208,48 +207,47 @@ export const Scrolla = forwardRef<ScrollaHandle, ScrollaProps>(
       [],
     );
 
-    const handleHolderPointerDownCapture = useCallback(
-      (event: React.PointerEvent<HTMLDivElement>) => {
-        const runtime = runtimeRef.current;
-        if (runtime === null) {
-          return;
-        }
-        runtime.ingress.dispatch({
-          type: "holder-pointer-down",
-          event: event.nativeEvent,
-        });
-      },
-      [],
-    );
+    function handleHolderPointerDownCapture(
+      event: React.PointerEvent<HTMLDivElement>,
+    ) {
+      if (
+        !shouldHandleSlotEvent(event, slotProps?.holder?.onPointerDownCapture)
+      ) {
+        return;
+      }
+      runtimeRef.current?.ingress.dispatch({
+        type: "holder-pointer-down",
+        event: event.nativeEvent,
+      });
+    }
 
-    const handleThumbVerticalKeyDown = useCallback(
-      (event: React.KeyboardEvent<HTMLDivElement>) => {
-        const runtime = runtimeRef.current;
-        if (runtime === null) {
-          return;
-        }
-        runtime.ingress.dispatch({
-          type: "thumb-key-down",
-          axis: "vertical",
-          event: event.nativeEvent,
-        });
-      },
-      [],
-    );
-    const handleThumbHorizontalKeyDown = useCallback(
-      (event: React.KeyboardEvent<HTMLDivElement>) => {
-        const runtime = runtimeRef.current;
-        if (runtime === null) {
-          return;
-        }
-        runtime.ingress.dispatch({
-          type: "thumb-key-down",
-          axis: "horizontal",
-          event: event.nativeEvent,
-        });
-      },
-      [],
-    );
+    function handleThumbVerticalKeyDown(
+      event: React.KeyboardEvent<HTMLDivElement>,
+    ) {
+      if (!shouldHandleSlotEvent(event, slotProps?.thumbVertical?.onKeyDown)) {
+        return;
+      }
+      runtimeRef.current?.ingress.dispatch({
+        type: "thumb-key-down",
+        axis: "vertical",
+        event: event.nativeEvent,
+      });
+    }
+
+    function handleThumbHorizontalKeyDown(
+      event: React.KeyboardEvent<HTMLDivElement>,
+    ) {
+      if (
+        !shouldHandleSlotEvent(event, slotProps?.thumbHorizontal?.onKeyDown)
+      ) {
+        return;
+      }
+      runtimeRef.current?.ingress.dispatch({
+        type: "thumb-key-down",
+        axis: "horizontal",
+        event: event.nativeEvent,
+      });
+    }
 
     const composedHolderRef = useMemo(
       () => composeRefs(holderRef, slotProps?.holder?.ref),
@@ -323,10 +321,7 @@ export const Scrolla = forwardRef<ScrollaHandle, ScrollaProps>(
         data-scrolling={state.scrolling ? "" : undefined}
         data-dragging={state.draggingAxis ?? undefined}
         data-visibility={state.visibility}
-        onPointerDownCapture={composeEventHandlers(
-          slotProps?.holder?.onPointerDownCapture,
-          handleHolderPointerDownCapture,
-        )}
+        onPointerDownCapture={handleHolderPointerDownCapture}
       >
         <div
           {...slotProps?.wrapper}
@@ -381,10 +376,7 @@ export const Scrolla = forwardRef<ScrollaHandle, ScrollaProps>(
             aria-valuenow={state.position.y}
             tabIndex={verticalActive ? 0 : -1}
             aria-hidden={verticalActive ? undefined : "true"}
-            onKeyDown={composeEventHandlers(
-              slotProps?.thumbVertical?.onKeyDown,
-              handleThumbVerticalKeyDown,
-            )}
+            onKeyDown={handleThumbVerticalKeyDown}
           />
         </div>
         <div
@@ -411,10 +403,7 @@ export const Scrolla = forwardRef<ScrollaHandle, ScrollaProps>(
             aria-valuenow={state.position.x}
             tabIndex={horizontalActive ? 0 : -1}
             aria-hidden={horizontalActive ? undefined : "true"}
-            onKeyDown={composeEventHandlers(
-              slotProps?.thumbHorizontal?.onKeyDown,
-              handleThumbHorizontalKeyDown,
-            )}
+            onKeyDown={handleThumbHorizontalKeyDown}
           />
         </div>
       </div>

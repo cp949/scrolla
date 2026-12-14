@@ -50,20 +50,12 @@ function attachRef<T>(
 }
 
 /**
- * consumer handler를 먼저 호출하고 `event.defaultPrevented`가 아닐 때만 library handler를
- * 호출한다. `stopPropagation()`은 `defaultPrevented`를 바꾸지 않으므로 library handler
- * 호출을 취소하지 않는다.
+ * consumer handler에 먼저 이벤트를 전달한다. `preventDefault()`를 호출하면
+ * library handler 실행을 건너뛴다. `stopPropagation()`은 실행을 막지 않는다.
  */
-export function composeEventHandlers<
+export function shouldHandleSlotEvent<
   E extends { readonly defaultPrevented: boolean },
->(
-  consumerHandler: ((event: E) => void) | undefined,
-  libraryHandler: ((event: E) => void) | undefined,
-): (event: E) => void {
-  return (event) => {
-    consumerHandler?.(event);
-    if (!event.defaultPrevented) {
-      libraryHandler?.(event);
-    }
-  };
+>(event: E, consumerHandler: ((event: E) => void) | undefined): boolean {
+  consumerHandler?.(event);
+  return !event.defaultPrevented;
 }

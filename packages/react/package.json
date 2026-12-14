@@ -54,21 +54,21 @@
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "@testing-library/react": "16.3.3",
-    "@types/node": "22.20.7",
+    "@types/node": "22.20.8",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "acorn": "8.19.0",
+    "acorn": "8.19.2",
     "autoprefixer": "10.7.1",
     "dts-bundle-generator": "9.5.1",
     "esbuild": "0.28.2",
-    "jsdom": "31.0.1",
-    "postcss": "8.5.34",
+    "jsdom": "31.2.0",
+    "postcss": "8.5.35",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sass": "1.108.2",
+    "sass": "1.109.0",
     "types-react-18": "npm:@types/react@18.3.32",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   }
 }
